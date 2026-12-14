@@ -4,7 +4,7 @@
 :root {
   --fg: #16181d; --sub: #4b5160; --muted: #7a8090; --bg: #f4f5f7; --card: #fff;
   --line: #d5d9e0; --line-soft: #e6e9ee; --hover: #f7f8fa;
-  --top: #0d0d0d; --danger: #c92a2a;
+  --top: #0d0d0d; --danger: #c92a2a; --accent: #e8590c; --accent-soft: #fff4e6;
   --r: 8px;
   --font: "BIZ UDGothic", "BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
   --ui: "Outfit", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
@@ -13,7 +13,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --fg: #e9ebf1; --sub: #b3b9c6; --muted: #8a90a0; --bg: #101114; --card: #181a1f;
-    --line: #30343d; --line-soft: #262930; --hover: #1e2026; --top: #000; --danger: #ff6b6b;
+    --line: #30343d; --line-soft: #262930; --hover: #1e2026; --top: #000; --danger: #ff6b6b; --accent: #ff922b; --accent-soft: #2a2118;
   }
 }
 * { box-sizing: border-box; }
@@ -183,3 +183,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .edit-bar-in { padding-left: 16px; padding-right: 16px; gap: 8px; }
   .edit-bar .ui-btn { padding: 0 12px; }
 }
+
+/* ── オレンジの差し色 ── */
+.top-q:focus { border-color: var(--accent); }
+.top-edit.on { color: #fff; background: var(--accent); }
+.tabs .on, .tabs [aria-current="true"], .tabs .on:hover, .tabs [aria-current="true"]:hover { color: var(--accent); }
+.count b { color: var(--accent); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.posts li > a:hover { background: var(--accent-soft); }
+.posts li > a:hover .t { color: var(--accent); }
+.ui-check input:checked, .ui-check input:indeterminate { background: var(--accent); border-color: var(--accent); }
+.ui-check input:checked::after { border-color: #fff; }
+.ui-check input:indeterminate::after { background: #fff; }
+.row-edit.sel { background: var(--accent-soft); }
+.ui-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.article .meta a { color: var(--accent); }
+.body a { text-decoration-color: var(--accent); }
+.body a:hover { color: var(--accent); }
+.foot a:hover { color: var(--accent); }

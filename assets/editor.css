@@ -73,3 +73,6 @@ input, textarea { font: inherit; color: var(--fg); }
 
 .ed-body { font-family: var(--font); }
 .ed-title { font-family: var(--ui); }
+.ed-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ed-toolbar button:hover { color: var(--accent); }
+#v-list .posts li > a:hover .t { color: var(--accent); }
