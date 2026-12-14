@@ -9,27 +9,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&display=swap&text=0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600&display=swap&text=%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%A1%E3%83%8A%E5%82%99%E5%BF%98%E9%8C%B2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap&text=%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%A1%E3%83%8A%E5%82%99%E5%BF%98%E9%8C%B2">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/editor.css">
 </head>
 <body>
 <header class="top"><div class="top-in">
+<div class="top-row">
 <a class="brand" href="./" id="siteTitle">ンジャメナ備忘録</a>
 <form class="top-search" action="./" role="search"><input class="top-q" name="q" type="search" placeholder="記事を検索" aria-label="記事を検索" autocomplete="off"></form>
-<nav class="top-nav"><a href="about.html">このサイトについて</a><a class="top-edit on" href="editor.html#list" aria-label="編集" title="編集"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M3 13l1-3.2L11.2 2.6l2.2 2.2L6.2 12z"/></svg></a></nav>
-</div></header>
-<div class="wrap">
-<header class="ed-head">
-  <nav id="nav" hidden>
+<div class="top-tools"><a class="top-link" href="about.html">このサイトについて</a><a class="top-edit on" href="editor.html#list" aria-label="編集" title="編集"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M3 13l1-3.2L11.2 2.6l2.2 2.2L6.2 12z"/></svg></a></div>
+</div>
+<nav class="tabs" id="nav">
     <button type="button" data-go="list">記事一覧</button>
     <button type="button" data-go="new">新しい記事</button>
     <button type="button" data-go="settings">設定</button>
   </nav>
-</header>
+</div></header>
+<div class="wrap">
 
 <!-- 鍵 -->
-<section id="v-login" hidden>
+<section id="v-login" class="card ed-card" hidden>
   <h1 class="ed-h">鍵を入れる</h1>
   <p class="ed-note">GitHub の「Fine-grained personal access token」を鍵として使います。対象リポジトリを <b>nzanke/njyamena</b> だけにし、権限の Contents を「Read and write」にして作ってください。鍵はこのブラウザにだけ保存されます。</p>
   <p class="ed-note"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">鍵を作る画面を開く</a></p>
@@ -41,12 +41,12 @@
 </section>
 
 <!-- 一覧 -->
-<section id="v-list" hidden>
+<section id="v-list" class="card ed-card" hidden>
   <ul class="posts" id="edList"></ul>
 </section>
 
 <!-- 執筆 -->
-<section id="v-edit" hidden>
+<section id="v-edit" class="card ed-card" hidden>
   <div class="ed-fields">
     <input id="fTitle" class="ed-title" placeholder="タイトル" autocomplete="off">
     <div class="ed-row">
@@ -76,7 +76,7 @@
 </section>
 
 <!-- 設定 -->
-<section id="v-settings" hidden>
+<section id="v-settings" class="card ed-card" hidden>
   <h1 class="ed-h">設定</h1>
   <div class="ed-form col">
     <label>サイト名 <input id="sTitle"></label>

@@ -16,17 +16,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&display=swap&text=0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600&display=swap&text=%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%A1%E3%83%8A%E5%82%99%E5%BF%98%E9%8C%B2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap&text=%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%A1%E3%83%8A%E5%82%99%E5%BF%98%E9%8C%B2">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header class="top"><div class="top-in">
+<div class="top-row">
 <a class="brand" href="../">ンジャメナ備忘録</a>
 <form class="top-search" action="../" role="search"><input class="top-q" name="q" type="search" placeholder="記事を検索" aria-label="記事を検索" autocomplete="off"></form>
-<nav class="top-nav"><a href="../about.html">このサイトについて</a><a class="top-edit" href="../editor.html#edit/20230603-193619" aria-label="編集" title="編集"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M3 13l1-3.2L11.2 2.6l2.2 2.2L6.2 12z"/></svg></a></nav>
+<div class="top-tools"><a class="top-link" href="../about.html">このサイトについて</a><a class="top-edit" href="../editor.html#edit/20230603-193619" aria-label="編集" title="編集"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M3 13l1-3.2L11.2 2.6l2.2 2.2L6.2 12z"/></svg></a></div>
+</div>
+<nav class="tabs" id="tabs"><a href="../">すべて</a><a href="../?cat=%E6%BC%AB%E7%94%BB" class="on">漫画</a></nav>
 </div></header>
 <div class="wrap">
-<main class="article">
+<main class="article card">
 <p class="meta"><time datetime="2023-06-03">2023.06.03</time><a href="../?cat=%E6%BC%AB%E7%94%BB">漫画</a></p>
 <h1>何もしないことの正義──岡田索雲「アンチマン」感想</h1>
 <div class="body" id="body">
@@ -61,8 +64,15 @@
 <p>　この物語を、「報われない男が善良な心を発揮して、最後に少しだけ報われた話」として読んでいる人もいる。その時、彼が最後に流す涙は喜びによるものとして見なされているのだろう。だがそれは、安全な位置から彼を眺めている見舞い客の視点だ。溝口のそれまでの人生は、彼の病室に母親が来た瞬間、決定的に無価値で、不正義で、意味のないものになった。だからこそ、この物語は「哀歌」として紹介されるのである。</p>
 </div>
 </main>
-<footer class="site"><a href="../?cat=%E6%BC%AB%E7%94%BB">漫画の記事</a><a href="../">記事一覧</a></footer>
 </div>
+<footer class="foot"><a href="../?cat=%E6%BC%AB%E7%94%BB">漫画の記事</a><a href="../">記事一覧</a></footer>
+<script>
+fetch('../data/posts.json').then(r => r.json()).then(list => {
+  const cur = "漫画", esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const cats = [...new Set(list.map(p => p.category))];
+  document.getElementById('tabs').innerHTML = '<a href="../">すべて</a>' + cats.map(c => `<a href="../?cat=${encodeURIComponent(c)}"${c === cur ? ' class="on"' : ''}>${esc(c)}</a>`).join('');
+}).catch(() => {});
+</script>
 <script data-goatcounter="https://nzanke.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

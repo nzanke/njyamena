@@ -3,7 +3,7 @@
 export const UD_TEXT = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 
 export function titleFontLink(title) {
-  return `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600&display=swap&text=${encodeURIComponent(title)}">`;
+  return `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap&text=${encodeURIComponent(title)}">`;
 }
 
 export function fontLinks() {
@@ -34,7 +34,7 @@ export function firstImage(html) {
   return m ? m[1] : '';
 }
 
-export const PEN = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M3 13l1-3.2L11.2 2.6l2.2 2.2L6.2 12z"/></svg>';
+export const PEN = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M3 13l1-3.2L11.2 2.6l2.2 2.2L6.2 12z"/></svg>';
 
 export const GOATCOUNTER = '<script data-goatcounter="https://nzanke.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>';
 
@@ -64,20 +64,30 @@ ${titleFontLink(site.title)}
 </head>
 <body>
 <header class="top"><div class="top-in">
+<div class="top-row">
 <a class="brand" href="../">${esc(site.title)}</a>
 <form class="top-search" action="../" role="search"><input class="top-q" name="q" type="search" placeholder="記事を検索" aria-label="記事を検索" autocomplete="off"></form>
-<nav class="top-nav"><a href="../about.html">このサイトについて</a><a class="top-edit" href="../editor.html#edit/${encodeURIComponent(p.id)}" aria-label="編集" title="編集">${PEN}</a></nav>
+<div class="top-tools"><a class="top-link" href="../about.html">このサイトについて</a><a class="top-edit" href="../editor.html#edit/${encodeURIComponent(p.id)}" aria-label="編集" title="編集">${PEN}</a></div>
+</div>
+<nav class="tabs" id="tabs"><a href="../">すべて</a><a href="../?cat=${cat}" class="on">${esc(p.category)}</a></nav>
 </div></header>
 <div class="wrap">
-<main class="article">
+<main class="article card">
 <p class="meta"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time><a href="../?cat=${cat}">${esc(p.category)}</a></p>
 <h1>${esc(p.title)}</h1>
 <div class="body" id="body">
 ${p.body}
 </div>
 </main>
-<footer class="site"><a href="../?cat=${cat}">${esc(p.category)}の記事</a><a href="../">記事一覧</a></footer>
 </div>
+<footer class="foot"><a href="../?cat=${cat}">${esc(p.category)}の記事</a><a href="../">記事一覧</a></footer>
+<script>
+fetch('../data/posts.json').then(r => r.json()).then(list => {
+  const cur = ${JSON.stringify(p.category)}, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const cats = [...new Set(list.map(p => p.category))];
+  document.getElementById('tabs').innerHTML = '<a href="../">すべて</a>' + cats.map(c => \`<a href="../?cat=\${encodeURIComponent(c)}"\${c === cur ? ' class="on"' : ''}>\${esc(c)}</a>\`).join('');
+}).catch(() => {});
+</script>
 ${GOATCOUNTER}
 </body>
 </html>
