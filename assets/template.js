@@ -1,6 +1,6 @@
 // 記事ページ（posts/<id>.html）の雛形。エディターとサイト生成の両方で使う。
 
-export const ASSET_V = '20261214151101';
+export const ASSET_V = '20261214151442';
 
 export const UD_TEXT = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 

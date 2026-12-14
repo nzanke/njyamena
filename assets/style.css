@@ -200,9 +200,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--card); color: var(--fg); font-size: 13px; line-height: 1.8;
   opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s;
 }
+.about-card::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
 .about-card b { display: block; margin-bottom: 6px; font-size: 14px; }
 .about-card p { margin: 0 0 .6em; color: var(--sub); }
 .about-card p:last-child { margin-bottom: 0; }
+.about-card a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .about-pop.open .about-card { opacity: 1; visibility: visible; transform: none; }
 @media (hover: hover) {
   .top-help:hover { background: rgba(255,255,255,.16); color: #fff; }

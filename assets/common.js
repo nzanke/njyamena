@@ -11,7 +11,17 @@
     loaded = true;
     fetch(base.replace(/\/?$/, '/') + 'site.json', { cache: 'no-store' }).then(r => r.json()).then(s => {
       box.replaceChildren(...String(s.description || '').split(/\n+/).filter(Boolean).map(t => {
-        const p = document.createElement('p'); p.textContent = t; return p;
+        // [表示する文字](URL) の部分をリンクにする
+        const p = document.createElement('p');
+        let last = 0;
+        for (const m of t.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)) {
+          p.append(t.slice(last, m.index));
+          const a = document.createElement('a');
+          a.href = m[2]; a.textContent = m[1]; a.target = '_blank'; a.rel = 'noopener';
+          p.append(a); last = m.index + m[0].length;
+        }
+        p.append(t.slice(last));
+        return p;
       }));
     }).catch(() => { loaded = false; });
   }
