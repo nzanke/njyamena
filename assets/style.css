@@ -113,7 +113,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .posts li > a { display: flex; gap: 24px; align-items: baseline; padding: 16px 24px; text-decoration: none; transition: background-color .12s; }
 .posts li > a:hover { background: var(--hover); }
 .posts time { flex: none; width: 6.4em; font-size: 14px; color: var(--muted); letter-spacing: .04em; }
-.posts .t { line-height: 1.6; font-size: 16px; font-weight: 700; letter-spacing: 0; }
+.posts .t { line-height: 1.6; font-size: 16px; font-weight: 500; letter-spacing: 0; }
 .empty { color: var(--muted); padding: 32px 24px; text-align: center; font-size: 14px; }
 .key-form { padding: 16px 24px; margin: 0 0 16px; font-size: 13px; color: var(--sub); }
 .key-form[hidden] { display: none; }
@@ -125,7 +125,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .row-edit { display: flex; align-items: center; gap: 8px; padding-right: 12px; }
 .row-edit .ui-check { flex: 1; min-width: 0; padding: 16px 0 16px 24px; gap: 16px; }
 .row-edit time { flex: none; width: 6em; font-size: 13px; color: var(--muted); }
-.row-edit .t { line-height: 1.6; font-weight: 700; }
+.row-edit .t { line-height: 1.6; font-weight: 500; }
 .row-edit.sel { background: var(--hover); }
 .editing .wrap { padding-bottom: 96px; }
 .edit-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--card); border-top: 1px solid var(--line); }
@@ -140,7 +140,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .article .meta { display: flex; gap: 16px; margin: 0 0 12px; font-size: 14px; color: var(--muted); letter-spacing: .04em; }
 .article .meta a { text-decoration: none; }
 .article .meta a:hover { color: var(--fg); }
-.article h1 { font-size: 28px; letter-spacing: 0; line-height: 1.5; letter-spacing: .03em; font-weight: 700; margin: 0 0 40px; font-feature-settings: "palt"; }
+.article h1 { font-size: 28px; line-height: 1.5; letter-spacing: 0; font-weight: 500; margin: 0 0 40px; }
 .body { font-family: var(--font); font-weight: 400; font-feature-settings: normal; font-size: 17px; line-height: 2; letter-spacing: .035em; }
 .body > :first-child { margin-top: 0; }
 .body p { margin: 0 0 1.5em; }
@@ -182,6 +182,30 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .body { font-size: 16px; line-height: 1.95; }
   .edit-bar-in { padding-left: 16px; padding-right: 16px; gap: 8px; }
   .edit-bar .ui-btn { padding: 0 12px; }
+}
+
+/* ── このサイトについて（？） ── */
+.about-pop { position: relative; display: flex; }
+.top-help {
+  -webkit-appearance: none; appearance: none; display: inline-grid; place-items: center; flex: none;
+  width: 32px; height: 32px; margin: 0 4px; padding: 0; border: 1.5px solid rgba(255,255,255,.35); border-radius: 50%;
+  background: transparent; color: rgba(255,255,255,.8); font: 700 15px/1 "Outfit", var(--ui); cursor: pointer;
+  transition: border-color .15s, color .15s, background-color .15s; -webkit-tap-highlight-color: transparent;
+}
+.about-pop.open .top-help { border-color: var(--accent); color: var(--accent); }
+.about-card {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 30; width: 300px; max-width: calc(100vw - 32px);
+  padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r);
+  background: var(--card); color: var(--fg); font-size: 13px; line-height: 1.8;
+  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s;
+}
+.about-card b { display: block; margin-bottom: 6px; font-size: 14px; }
+.about-card p { margin: 0 0 .6em; color: var(--sub); }
+.about-card p:last-child { margin-bottom: 0; }
+.about-pop.open .about-card { opacity: 1; visibility: visible; transform: none; }
+@media (hover: hover) {
+  .top-help:hover { border-color: var(--accent); color: var(--accent); }
+  .about-pop:hover .about-card { opacity: 1; visibility: visible; transform: none; }
 }
 
 /* ── オレンジの差し色 ── */

@@ -6,7 +6,7 @@
 .ed-form.col { flex-direction: column; max-width: 26rem; }
 .ed-form label { display: flex; flex-direction: column; gap: .3em; font-size: .82rem; color: var(--sub); }
 input, textarea { font: inherit; color: var(--fg); }
-.ed-form input, .ed-row input, #dlg input, #dlg textarea {
+.ed-form input, .ed-form textarea, .ed-row input, #dlg input, #dlg textarea {
   -webkit-appearance: none; appearance: none;
   border: 1px solid #dededb; border-radius: var(--r); padding: .55em .85em; background: var(--card); color: var(--fg); font-size: .92rem; outline: none;
   transition: border-color .15s;

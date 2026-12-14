@@ -1,6 +1,6 @@
 // 記事ページ（posts/<id>.html）の雛形。エディターとサイト生成の両方で使う。
 
-export const ASSET_V = '20261214150428';
+export const ASSET_V = '20261214150759';
 
 export const UD_TEXT = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 
@@ -70,7 +70,7 @@ ${titleFontLink(site.title)}
 <div class="top-row">
 <a class="brand" href="../">${esc(site.title)}</a>
 <form class="top-search" action="../" role="search"><input class="top-q" name="q" type="search" placeholder="記事を検索" aria-label="記事を検索" autocomplete="off"></form>
-<div class="top-tools"><a class="top-link" href="../about.html">このサイトについて</a><a class="top-edit" href="../editor.html#edit/${encodeURIComponent(p.id)}" aria-label="編集" title="編集">${PEN}</a></div>
+<div class="top-tools"><div class="about-pop"><button type="button" class="top-help" aria-label="このサイトについて" aria-expanded="false">?</button><div class="about-card" role="tooltip"><b>このサイトについて</b><div class="about-text"></div></div></div><a class="top-edit" href="../editor.html#edit/${encodeURIComponent(p.id)}" aria-label="編集" title="編集">${PEN}</a></div>
 </div>
 <nav class="tabs" id="tabs"><a href="../">すべて</a><a href="../?cat=${cat}" class="on">${esc(p.category)}</a></nav>
 </div></header>
@@ -91,6 +91,7 @@ fetch('../data/posts.json').then(r => r.json()).then(list => {
   document.getElementById('tabs').innerHTML = '<a href="../">すべて</a>' + cats.map(c => \`<a href="../?cat=\${encodeURIComponent(c)}"\${c === cur ? ' class="on"' : ''}>\${esc(c)}</a>\`).join('');
 }).catch(() => {});
 </script>
+<script src="../assets/common.js?v=${ASSET_V}" defer></script>
 ${GOATCOUNTER}
 </body>
 </html>
