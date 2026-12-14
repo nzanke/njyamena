@@ -26,7 +26,7 @@
 <ul class="posts" id="posts"></ul>
 </main>
 <footer class="site edit-foot">
-  <button type="button" id="editToggle">編集</button>
+  <button type="button" id="editToggle" aria-label="編集" title="編集"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
   <a href="editor.html#new" id="newLink" hidden>新しい記事を書く</a>
 </footer>
 <form id="keyForm" class="key-form" hidden>
@@ -119,7 +119,8 @@
   function setEditing(on) {
     editing = on;
     document.body.classList.toggle('editing', on);
-    $('editToggle').textContent = on ? '編集を終える' : '編集';
+    const t = $('editToggle'); if (!t.dataset.icon) t.dataset.icon = t.innerHTML;
+    t.innerHTML = on ? '編集を終える' : t.dataset.icon; t.setAttribute('aria-label', on ? '編集を終える' : '編集');
     $('newLink').hidden = !on;
     $('keyForm').hidden = true;
     on ? sessionStorage.setItem('njy-editing', '1') : sessionStorage.removeItem('njy-editing');

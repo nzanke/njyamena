@@ -96,7 +96,9 @@ footer.site a:hover { color: var(--text); }
 
 /* 一覧の編集モード */
 .edit-foot { margin-top: 5rem; gap: 2em; }
-.edit-foot button { font: inherit; background: none; border: 0; padding: 0; color: var(--sub); cursor: pointer; }
+.edit-foot button { font: inherit; background: none; border: 0; padding: 0; color: #c8c8c6; cursor: pointer; line-height: 1; }
+.edit-foot button svg { display: block; }
+.editing .edit-foot button { color: var(--sub); }
 .edit-foot button:hover { color: var(--text); }
 .key-form { font-size: .85rem; color: var(--sub); margin: -2rem 0 4rem; line-height: 1.8; }
 .key-form div { display: flex; gap: .6rem; margin-top: .6rem; }
