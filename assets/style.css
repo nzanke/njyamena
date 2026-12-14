@@ -92,7 +92,6 @@ footer.site a:hover { color: var(--text); }
 .body blockquote p:last-child { margin-bottom: 0; }
 .body > blockquote { margin: 2.2em 0; }
 .body figure.quote figcaption { margin-top: .8em; padding-left: 1.3em; }
-.body figure.quote figcaption::before { content: "出典："; }
 
 @media (max-width: 600px) {
   .wrap { padding: 0 1.25rem; }
