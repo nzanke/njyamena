@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>執筆</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&display=swap&text=0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/editor.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site ed-head">
+  <a href="./" id="siteTitle">ンジャメナ</a>
+  <nav id="nav" hidden>
+    <button type="button" data-go="list">記事一覧</button>
+    <button type="button" data-go="new">新しい記事</button>
+    <button type="button" data-go="settings">設定</button>
+  </nav>
+</header>
+
+<!-- 鍵 -->
+<section id="v-login" hidden>
+  <h1 class="ed-h">鍵を入れる</h1>
+  <p class="ed-note">GitHub の「Fine-grained personal access token」を鍵として使います。対象リポジトリを <b>nzanke/njyamena</b> だけにし、権限の Contents を「Read and write」にして作ってください。鍵はこのブラウザにだけ保存されます。</p>
+  <p class="ed-note"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">鍵を作る画面を開く</a></p>
+  <form id="loginForm" class="ed-form">
+    <input id="token" type="password" autocomplete="off" placeholder="github_pat_..." required>
+    <button type="submit" class="ed-btn primary">鍵を入れる</button>
+  </form>
+  <p class="ed-msg" id="loginMsg"></p>
+</section>
+
+<!-- 一覧 -->
+<section id="v-list" hidden>
+  <ul class="posts" id="edList"></ul>
+</section>
+
+<!-- 執筆 -->
+<section id="v-edit" hidden>
+  <div class="ed-fields">
+    <input id="fTitle" class="ed-title" placeholder="タイトル" autocomplete="off">
+    <div class="ed-row">
+      <label>日付 <input id="fDate" type="date"></label>
+      <label>カテゴリ <input id="fCat" list="catList" autocomplete="off" placeholder="選ぶか新しく入力"></label>
+      <datalist id="catList"></datalist>
+    </div>
+  </div>
+  <div class="ed-toolbar" id="toolbar">
+    <button type="button" data-cmd="h2">見出し</button>
+    <button type="button" data-cmd="h3">小見出し</button>
+    <button type="button" data-cmd="p">本文</button>
+    <button type="button" data-cmd="bold"><b>太字</b></button>
+    <button type="button" data-cmd="link">リンク</button>
+    <button type="button" data-cmd="quote">引用</button>
+    <button type="button" data-cmd="image">画像</button>
+    <button type="button" data-cmd="ul">箇条書き</button>
+    <button type="button" data-cmd="hr">区切り線</button>
+  </div>
+  <div class="body ed-body" id="fBody" contenteditable="true"></div>
+  <div class="ed-actions">
+    <button type="button" class="ed-btn primary" id="btnSave">公開する</button>
+    <button type="button" class="ed-btn" id="btnView" hidden>記事を見る</button>
+    <button type="button" class="ed-btn danger" id="btnDelete" hidden>削除</button>
+  </div>
+  <p class="ed-msg" id="editMsg"></p>
+</section>
+
+<!-- 設定 -->
+<section id="v-settings" hidden>
+  <h1 class="ed-h">設定</h1>
+  <div class="ed-form col">
+    <label>サイト名 <input id="sTitle"></label>
+    <label>サイトの説明 <input id="sDesc"></label>
+    <button type="button" class="ed-btn primary" id="btnSettings">保存して全記事を作り直す</button>
+  </div>
+  <p class="ed-note">サイト名を変えたときや、記事ページの体裁を直したあとに使います。</p>
+  <p class="ed-msg" id="setMsg"></p>
+  <p class="ed-note"><button type="button" class="ed-btn" id="btnLogout">このブラウザから鍵を外す</button></p>
+</section>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlgForm">
+    <h2 id="dlgTitle"></h2>
+    <div id="dlgFields"></div>
+    <div class="dlg-actions" id="dlgActions"></div>
+  </form>
+</dialog>
+<input type="file" id="filePick" accept="image/*" hidden>
+<script type="module" src="assets/editor.js"></script>
+</body>
+</html>

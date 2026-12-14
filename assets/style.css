@@ -1,0 +1,106 @@
+:root {
+  --text: #222;
+  --sub: #7a7a7a;
+  --line: #e8e8e6;
+  --bg: #fff;
+  --font: "BIZ UDGothic", "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: .02em;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+a { color: inherit; }
+.wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* サイト名 */
+header.site { padding: 3.5rem 0 3rem; }
+header.site a {
+  font-size: 1rem; font-weight: 700; letter-spacing: .08em; text-decoration: none;
+}
+footer.site {
+  display: flex; gap: 2em; flex-wrap: wrap;
+  margin-top: 6rem; padding: 2rem 0 4rem;
+  border-top: 1px solid var(--line);
+  font-size: .85rem; color: var(--sub);
+}
+footer.site a { text-decoration: none; }
+footer.site a:hover { color: var(--text); }
+
+/* 一覧 */
+.cats { display: flex; flex-wrap: wrap; gap: .4em 1.6em; margin: 0 0 2rem; padding: 0; list-style: none; font-size: .92rem; }
+.cats a { text-decoration: none; color: var(--sub); padding-bottom: .15em; }
+.cats a:hover { color: var(--text); }
+.cats a[aria-current="true"] { color: var(--text); font-weight: 700; border-bottom: 1px solid var(--text); }
+.tools { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1rem; }
+.search {
+  flex: 1; min-width: 0;
+  font: inherit; font-size: .95rem; color: var(--text);
+  border: 0; border-bottom: 1px solid #cfcfcd; border-radius: 0;
+  padding: .45em 0; background: transparent; outline: none;
+}
+.search:focus { border-bottom-color: var(--text); }
+.search::placeholder { color: #aaa; }
+.sort { display: flex; gap: .9em; font-size: .82rem; white-space: nowrap; }
+.sort button { font: inherit; background: none; border: 0; padding: 0; color: var(--sub); cursor: pointer; }
+.sort button[aria-pressed="true"] { color: var(--text); font-weight: 700; }
+.count { font-size: .8rem; color: var(--sub); margin: 1.6rem 0 .4rem; }
+.posts { list-style: none; margin: 0; padding: 0; }
+.posts li { border-bottom: 1px solid var(--line); }
+.posts a { display: flex; gap: 1.6em; align-items: baseline; padding: 1.05rem 0; text-decoration: none; }
+.posts time { flex: none; width: 6.2em; font-size: .85rem; color: var(--sub); letter-spacing: .04em; }
+.posts .t { line-height: 1.6; }
+.posts a:hover .t { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.empty { color: var(--sub); font-size: .9rem; padding: 2rem 0; }
+
+/* 記事 */
+.article .meta { display: flex; gap: 1.4em; margin: 0 0 1rem; font-size: .85rem; color: var(--sub); letter-spacing: .04em; }
+.article .meta a { text-decoration: none; }
+.article .meta a:hover { color: var(--text); }
+.article h1 {
+  font-size: 1.6rem; line-height: 1.5; letter-spacing: .03em; font-weight: 700;
+  margin: 0 0 3.2rem; font-feature-settings: "palt";
+}
+.body { font-size: 1.0625rem; line-height: 2; letter-spacing: .035em; }
+.body > :first-child { margin-top: 0; }
+.body p { margin: 0 0 1.5em; }
+.body h2 { font-size: 1.25rem; line-height: 1.6; margin: 3.4em 0 1.2em; font-feature-settings: "palt"; }
+.body h3 { font-size: 1.08rem; line-height: 1.7; margin: 2.6em 0 1em; }
+.body strong, .body b { font-weight: 700; }
+.body a { text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1px; text-decoration-color: #999; }
+.body a:hover { text-decoration-color: var(--text); }
+.body ul, .body ol { margin: 0 0 1.5em; padding-left: 1.5em; }
+.body li { margin: .3em 0; }
+.body hr { border: 0; height: 1px; width: 5rem; background: #d6d6d4; margin: 3.5em auto; }
+.body figure { margin: 2.6em 0; }
+.body figure.img img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.body figcaption { font-size: .82rem; line-height: 1.7; color: var(--sub); letter-spacing: .03em; }
+.body figure.img figcaption { margin-top: .8em; text-align: center; }
+.body blockquote {
+  margin: 0; padding: .1em 0 .1em 1.3em;
+  border-left: 2px solid #dcdcda; color: #444;
+  font-size: .97em;
+}
+.body blockquote p:last-child { margin-bottom: 0; }
+.body > blockquote { margin: 2.2em 0; }
+.body figure.quote figcaption { margin-top: .8em; padding-left: 1.3em; }
+.body figure.quote figcaption::before { content: "出典："; }
+
+@media (max-width: 600px) {
+  .wrap { padding: 0 1.25rem; }
+  header.site { padding: 2.2rem 0 2.2rem; }
+  .posts a { flex-direction: column; gap: .15em; padding: .95rem 0; }
+  .posts time { width: auto; font-size: .8rem; }
+  .article h1 { font-size: 1.4rem; margin-bottom: 2.4rem; }
+  .body { font-size: 1rem; line-height: 1.95; }
+  .tools { flex-wrap: wrap; gap: .6rem; }
+  .search { flex-basis: 100%; }
+}
