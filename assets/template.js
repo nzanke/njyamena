@@ -1,5 +1,7 @@
 // 記事ページ（posts/<id>.html）の雛形。エディターとサイト生成の両方で使う。
 
+export const ASSET_V = '20261214145914';
+
 export const UD_TEXT = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 
 export function titleFontLink(title) {
@@ -60,7 +62,7 @@ export function renderPost(p, site) {
 ${img ? `<meta property="og:image" content="${esc(img)}">\n<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
 ${fontLinks()}
 ${titleFontLink(site.title)}
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=${ASSET_V}">
 </head>
 <body>
 <header class="top"><div class="top-in">
