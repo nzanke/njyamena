@@ -2,7 +2,7 @@ import { renderPost, plainText, esc, fmtDate } from './template.js';
 
 const $ = id => document.getElementById(id);
 const API = 'https://api.github.com';
-let site = { title: 'ンジャメナ', description: '', url: 'https://nzanke.github.io/njyamena/', owner: 'nzanke', repo: 'njyamena', branch: 'main' };
+let site = { title: 'ンジャメナ備忘録', description: '', url: 'https://nzanke.github.io/njyamena/', owner: 'nzanke', repo: 'njyamena', branch: 'main' };
 let O, R, B, RAW;
 let token = localStorage.getItem('njy-token') || '';
 let posts = [];
@@ -650,6 +650,13 @@ $('btnSettings').addEventListener('click', async () => {
     const ns = { ...site, title, description: $('sDesc').value.trim() };
     const list = await readJSON('data/posts.json', []);
     const files = [{ path: 'site.json', content: JSON.stringify(ns, null, 1) + '\n' }];
+    if (ns.title !== site.title) {
+      // 一覧とエディターのページに直接書いてあるサイト名と、タイトル用字体の読み込み文字を差し替える
+      for (const path of ['index.html', 'editor.html']) {
+        const t = await readText(path); if (t == null) continue;
+        files.push({ path, content: t.split(site.title).join(ns.title).split(encodeURIComponent(site.title)).join(encodeURIComponent(ns.title)) });
+      }
+    }
     for (const p of list) {
       const html = await readText(`posts/${p.id}.html`);
       if (html == null) continue;

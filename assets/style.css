@@ -25,7 +25,8 @@ a { color: inherit; }
 /* サイト名 */
 header.site { padding: 3.5rem 0 3rem; }
 header.site a {
-  font-size: 1rem; font-weight: 700; letter-spacing: .08em; text-decoration: none;
+  font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 1.35rem; font-weight: 600; letter-spacing: .05em; text-decoration: none;
 }
 footer.site {
   display: flex; gap: 2em; flex-wrap: wrap;

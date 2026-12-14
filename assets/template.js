@@ -2,6 +2,10 @@
 
 export const UD_TEXT = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 
+export function titleFontLink(title) {
+  return `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600&display=swap&text=${encodeURIComponent(title)}">`;
+}
+
 export function fontLinks() {
   return `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +57,7 @@ export function renderPost(p, site) {
 <meta property="og:site_name" content="${esc(site.title)}">
 ${img ? `<meta property="og:image" content="${esc(img)}">\n<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
 ${fontLinks()}
+${titleFontLink(site.title)}
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
