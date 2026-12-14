@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&display=swap&text=0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap&text=%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%A1%E3%83%8A%E5%82%99%E5%BF%98%E9%8C%B2">
-<link rel="stylesheet" href="assets/style.css?v=20261214151442">
+<link rel="stylesheet" href="assets/style.css?v=20261214154055">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -22,7 +22,11 @@
 <nav class="tabs" id="cats"></nav>
 </div></header>
 <div class="wrap">
-<form id="keyForm" class="key-form card" hidden>KEYFORM</form>
+<form id="keyForm" class="key-form card" hidden>
+  <p>編集するには鍵（GitHub のトークン）を入れてください。鍵はこのブラウザにだけ保存されます。<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">鍵を作る</a></p>
+  <div class="key-row"><input id="keyInput" class="ui-input" type="password" autocomplete="off" placeholder="github_pat_..." required><button type="submit" class="ui-btn primary">開く</button></div>
+  <p class="key-msg" id="keyMsg"></p>
+</form>
 <main>
 <div class="tools">
   <p class="count" id="count"></p>
@@ -37,7 +41,7 @@
   <div class="edit-bar-in">
     <label class="ui-check all"><input type="checkbox" id="checkAll"><span id="selCount">すべて選択</span></label>
     <div class="edit-bar-actions">
-      <a href="editor.html#new" class="ui-btn">新しい記事</a>
+      <a href="editor.html#list" class="ui-btn">エディター</a>
       <button type="button" class="ui-btn danger" id="btnDel" disabled>削除</button>
       <button type="button" class="ui-btn ghost" id="btnDone">終了</button>
     </div>
@@ -130,7 +134,7 @@
 
   // ---- 編集モード ----
   async function gh() {
-    if (!ghMod) { ghMod = await import('./assets/gh.js?v=20261214151442'); ghMod.setRepo(site); }
+    if (!ghMod) { ghMod = await import('./assets/gh.js?v=20261214154055'); ghMod.setRepo(site); }
     return ghMod;
   }
   function updateBar() {
@@ -202,6 +206,6 @@
 })();
 </script>
 <script data-goatcounter="https://nzanke.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="assets/common.js?v=20261214151442" defer></script>
+<script src="assets/common.js?v=20261214154055" defer></script>
 </body>
 </html>
