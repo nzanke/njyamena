@@ -76,3 +76,4 @@ input, textarea { font: inherit; color: var(--fg); }
 .ed-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .ed-toolbar button:hover { color: var(--accent); }
 #v-list .posts li > a:hover .t { color: var(--accent); }
+#v-list .posts li.draft .cat { color: var(--accent); }

@@ -59,6 +59,15 @@ export async function deletePosts(ids) {
     const keys = Object.keys(map).filter(k => ids.includes(map[k]));
     if (keys.length) { keys.forEach(k => delete map[k]); files.push({ path: 'data/note-map.json', content: JSON.stringify(map, null, 1) + '\n' }); }
   }
+  const dText = await readText('data/drafts.json');
+  if (dText) {
+    const dl = JSON.parse(dText);
+    const hit = dl.filter(d => ids.includes(d.id));
+    if (hit.length) {
+      files.push({ path: 'data/drafts.json', content: JSON.stringify(dl.filter(d => !ids.includes(d.id)), null, 1) + '\n' });
+      hit.forEach(d => files.push({ path: `drafts/${d.id}.json`, delete: true }));
+    }
+  }
   const names = ids.map(id => list.find(p => p.id === id)?.title || id);
   await commit(files, '記事を削除：' + names.join('／'));
 }

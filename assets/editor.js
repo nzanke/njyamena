@@ -1,4 +1,4 @@
-import { renderPost, plainText, esc, fmtDate } from './template.js?v=20261214154055';
+import { renderPost, plainText, esc, fmtDate } from './template.js?v=20261214182521';
 
 const $ = id => document.getElementById(id);
 const API = 'https://api.github.com';
@@ -6,6 +6,7 @@ let site = { title: 'ンジャメナ備忘録', description: '', url: 'https://n
 let O, R, B, RAW;
 let token = localStorage.getItem('njy-token') || '';
 let posts = [];
+let drafts = [];
 let cur = null;               // { id, isNew, oldImages:Set<repo path> }
 const pending = new Map();    // blob URL -> { blob, ext }
 let dirty = false;
@@ -87,6 +88,7 @@ async function route() {
   const h = location.hash.slice(1);
   if (h === 'new') return openPost(null);
   if (h.startsWith('edit/')) return openPost(decodeURIComponent(h.slice(5)));
+  if (h.startsWith('draft/')) return openPost(decodeURIComponent(h.slice(6)), true);
   if (h === 'settings') return openSettings();
   return openList();
 }
@@ -123,9 +125,11 @@ async function openList() {
   try {
     await loadPosts();
     const list = [...posts].sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
-    $('edList').innerHTML = list.length
+    drafts = await readJSON('data/drafts.json', []);
+    const dl = drafts.map(d => `<li class="draft"><a href="#draft/${encodeURIComponent(d.id)}"><time>${fmtDate((d.updated || '').slice(0, 10))}</time><span class="t">${esc(d.title || '（無題）')}</span><span class="cat">${posts.some(p => p.id === d.id) ? '公開中の記事の下書き' : '下書き'}</span></a></li>`).join('');
+    $('edList').innerHTML = dl + (list.length
       ? list.map(p => `<li><a href="#edit/${encodeURIComponent(p.id)}"><time>${fmtDate(p.date)}</time><span class="t">${esc(p.title)}</span><span class="cat">${esc(p.category)}</span></a></li>`).join('')
-      : '<li class="empty">まだ記事はありません。「新しい記事」から書けます。</li>';
+      : (dl ? '' : '<li class="empty">まだ記事はありません。「新しい記事」から書けます。</li>'));
   } catch (e) { $('edList').innerHTML = `<li class="empty">${errText(e)}</li>`; }
 }
 
@@ -143,31 +147,45 @@ function setBody(html) {
   prepFigures();
   if (!body.lastElementChild || body.lastElementChild.nodeName !== 'P') body.appendChild(newP());
 }
-async function openPost(id) {
+function updateButtons() {
+  $('btnDelete').hidden = $('btnView').hidden = !cur?.published;
+  $('btnDiscard').hidden = !cur?.hasDraft;
+}
+async function openPost(id, asDraft = false) {
   show('edit');
   msg('editMsg', '');
   pending.forEach((_, u) => URL.revokeObjectURL(u)); pending.clear();
   $('fTitle').value = ''; $('fDate').value = today(); $('fCat').value = ''; body.innerHTML = '';
-  $('btnDelete').hidden = $('btnView').hidden = !id;
   try { if (!posts.length) await loadPosts(); } catch (e) { msg('editMsg', errText(e), true); }
   if (!id) {
-    cur = { id: null, isNew: true, oldImages: new Set() };
+    cur = { id: null, isNew: true, published: false, hasDraft: false, oldImages: new Set() };
     setBody('');
   } else {
     msg('editMsg', '読み込んでいます…');
     try {
       await loadPosts();
       const meta = posts.find(p => p.id === id);
-      const html = await readText(`posts/${id}.html`);
-      if (!meta || html == null) { msg('editMsg', 'この記事は見つかりませんでした。', true); return; }
-      const doc = new DOMParser().parseFromString(html, 'text/html');
-      const bodyHtml = doc.getElementById('body')?.innerHTML.trim() || '';
-      cur = { id, isNew: false, oldImages: imagePaths(bodyHtml) };
-      $('fTitle').value = meta.title; $('fDate').value = meta.date; $('fCat').value = meta.category;
-      setBody(bodyHtml);
-      msg('editMsg', '');
+      drafts = await readJSON('data/drafts.json', []);
+      const hasDraft = drafts.some(d => d.id === id);
+      let pubBody = '';
+      if (meta) {
+        const html = await readText(`posts/${id}.html`);
+        if (html != null) pubBody = new DOMParser().parseFromString(html, 'text/html').getElementById('body')?.innerHTML.trim() || '';
+      }
+      if (!meta && !hasDraft) { msg('editMsg', 'この記事は見つかりませんでした。', true); return; }
+      cur = { id, isNew: !meta, published: !!meta, hasDraft, oldImages: imagePaths(pubBody) };
+      let src = meta ? { ...meta, body: pubBody } : null;
+      if (hasDraft && (asDraft || !meta || confirm('この記事には保存した下書きがあります。下書きを開きますか？（キャンセルで公開中の内容を開きます）'))) {
+        const d = await readJSON(`drafts/${id}.json`, null);
+        if (d) { src = d; history.replaceState(null, '', '#draft/' + encodeURIComponent(id)); lastHash = location.hash; }
+      }
+      if (!src) { msg('editMsg', 'この記事は見つかりませんでした。', true); return; }
+      $('fTitle').value = src.title || ''; $('fDate').value = src.date || today(); $('fCat').value = src.category || '';
+      setBody(src.body);
+      msg('editMsg', src === meta || src.body === pubBody && meta ? '' : '下書きを開いています。「公開する」を押すまでサイトには出ません。');
     } catch (e) { msg('editMsg', errText(e), true); return; }
   }
+  updateButtons();
   offerDraft();
   dirty = false;
   if (cur.isNew) $('fTitle').focus();
@@ -607,19 +625,69 @@ $('btnSave').addEventListener('click', async () => {
     files.push({ path: `posts/${id}.html`, content: renderPost({ id, title, date, category, body: html }, site) });
     files.push({ path: 'data/posts.json', content: JSON.stringify(list, null, 1) + '\n' });
     files.push({ path: 'data/search.json', content: JSON.stringify(search) + '\n' });
+    if (cur.hasDraft) {
+      const dl = (await readJSON('data/drafts.json', [])).filter(d => d.id !== id);
+      files.push({ path: `drafts/${id}.json`, delete: true }, { path: 'data/drafts.json', content: JSON.stringify(dl, null, 1) + '\n' });
+    }
     await commit(files, (isNew ? '記事を追加：' : '記事を更新：') + title);
     posts = list;
-    cur = { id, isNew: false, oldImages: used };
+    cur = { id, isNew: false, published: true, hasDraft: false, oldImages: used };
     pending.forEach((_, u) => URL.revokeObjectURL(u)); pending.clear();
     setBody(html);
     localStorage.removeItem(DRAFT);
     dirty = false;
     history.replaceState(null, '', '#edit/' + encodeURIComponent(id)); lastHash = location.hash;
-    $('btnDelete').hidden = $('btnView').hidden = false;
+    updateButtons();
     msg('editMsg', `公開しました。サイトに反映されるまで1分ほどかかります。` +
       (extFail ? `<br>取り込めなかった外部の画像が${extFail}枚あり、元のURLのまま載せています。` : ''));
   } catch (e) { msg('editMsg', errText(e), true); }
   $('btnSave').disabled = false;
+});
+
+$('btnDraft').addEventListener('click', async () => {
+  const title = $('fTitle').value.trim(), date = $('fDate').value || today(), category = $('fCat').value.trim();
+  $('btnDraft').disabled = $('btnSave').disabled = true;
+  msg('editMsg', '下書きを保存しています…');
+  try {
+    const id = cur.id || newId();
+    const files = [];
+    const { html, extFail } = await serializeBody(id, files);
+    const updated = new Date().toISOString();
+    const dl = (await readJSON('data/drafts.json', [])).filter(d => d.id !== id);
+    dl.unshift({ id, title, category, date, updated });
+    files.push({ path: `drafts/${id}.json`, content: JSON.stringify({ id, title, date, category, body: html, updated }, null, 1) + '\n' });
+    files.push({ path: 'data/drafts.json', content: JSON.stringify(dl, null, 1) + '\n' });
+    await commit(files, '下書きを保存：' + (title || '（無題）'));
+    cur.id = id; cur.hasDraft = true;
+    pending.forEach((_, u) => URL.revokeObjectURL(u)); pending.clear();
+    setBody(html);
+    localStorage.removeItem(DRAFT);
+    dirty = false;
+    history.replaceState(null, '', '#draft/' + encodeURIComponent(id)); lastHash = location.hash;
+    updateButtons();
+    const t = new Date(); const hm = `${t.getHours()}:${String(t.getMinutes()).padStart(2, '0')}`;
+    msg('editMsg', `${hm} 下書きを保存しました。サイトには出ません。` + (cur.published ? '公開中の記事はまだ前の内容のままです。' : '') +
+      (extFail ? `<br>取り込めなかった外部の画像が${extFail}枚あります。` : ''));
+  } catch (e) { msg('editMsg', errText(e), true); }
+  $('btnDraft').disabled = $('btnSave').disabled = false;
+});
+
+$('btnDiscard').addEventListener('click', async () => {
+  if (!cur?.hasDraft || !confirm(cur.published ? '下書きを捨てて、公開中の内容に戻しますか？' : 'この下書きを捨てますか？（元に戻せません）')) return;
+  msg('editMsg', '下書きを捨てています…');
+  try {
+    const id = cur.id;
+    const d = await readJSON(`drafts/${id}.json`, null);
+    const dl = (await readJSON('data/drafts.json', [])).filter(x => x.id !== id);
+    const files = [{ path: `drafts/${id}.json`, delete: true }, { path: 'data/drafts.json', content: JSON.stringify(dl, null, 1) + '\n' }];
+    // 公開されていない画像（下書きだけで使っていたもの）も消す
+    if (d) for (const path of imagePaths(d.body)) if (!cur.oldImages.has(path)) files.push({ path, delete: true });
+    await commit(files, '下書きを破棄：' + (d?.title || id));
+    localStorage.removeItem(DRAFT);
+    dirty = false;
+    location.hash = cur.published ? '#edit/' + encodeURIComponent(id) : '#list';
+    if (cur.published) openPost(id);
+  } catch (e) { msg('editMsg', errText(e), true); }
 });
 
 $('btnView').addEventListener('click', () => { if (cur?.id) window.open(`posts/${cur.id}.html`, '_blank'); });
@@ -628,7 +696,7 @@ $('btnDelete').addEventListener('click', async () => {
   if (!cur?.id || !confirm('この記事を削除しますか？（元に戻せません）')) return;
   msg('editMsg', '削除しています…');
   try {
-    const m = await import('./gh.js?v=20261214154055'); m.setRepo(site);
+    const m = await import('./gh.js?v=20261214182521'); m.setRepo(site);
     await m.deletePost(cur.id);
     localStorage.removeItem(DRAFT);
     dirty = false;
