@@ -25,13 +25,22 @@
 <p class="count" id="count"></p>
 <ul class="posts" id="posts"></ul>
 </main>
+<footer class="site edit-foot">
+  <button type="button" id="editToggle">編集</button>
+  <a href="editor.html#new" id="newLink" hidden>新しい記事を書く</a>
+</footer>
+<form id="keyForm" class="key-form" hidden>
+  <p>編集するには鍵（GitHub のトークン）を入れてください。鍵はこのブラウザにだけ保存されます。<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">鍵を作る画面</a></p>
+  <div><input id="keyInput" type="password" autocomplete="off" placeholder="github_pat_..." required><button type="submit">鍵を入れる</button></div>
+  <p class="key-msg" id="keyMsg"></p>
+</form>
 </div>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const st = { cat: params.get('cat') || '', sort: params.get('sort') === 'old' ? 'old' : 'new', q: params.get('q') || '' };
-  let posts = [], texts = null, textsLoading = null;
+  let posts = [], texts = null, textsLoading = null, editing = false, site = {}, ghMod = null;
   const norm = s => (s || '').normalize('NFKC').toLowerCase();
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -67,7 +76,7 @@
     list.sort((a, b) => (a.date + a.id).localeCompare(b.date + b.id) * (st.sort === 'old' ? 1 : -1));
     $('count').textContent = (st.cat ? st.cat + '　' : '') + list.length + '件';
     $('posts').innerHTML = list.length
-      ? list.map(p => `<li><a href="posts/${p.id}.html"><time datetime="${p.date}">${p.date.replaceAll('-', '.')}</time><span class="t">${esc(p.title)}</span></a></li>`).join('')
+      ? list.map(p => `<li><a href="posts/${p.id}.html"><time datetime="${p.date}">${p.date.replaceAll('-', '.')}</time><span class="t">${esc(p.title)}</span></a>${editing ? `<span class="ops"><a href="editor.html#edit/${encodeURIComponent(p.id)}">編集</a><button type="button" data-del="${esc(p.id)}">削除</button></span>` : ''}</li>`).join('')
       : '<li class="empty">記事が見つかりません</li>';
     document.querySelectorAll('#sort button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sort === st.sort));
     document.querySelectorAll('#cats a').forEach(a => a.setAttribute('aria-current', a.dataset.cat === st.cat));
@@ -92,12 +101,63 @@
   Promise.all([
     fetch('site.json').then(r => r.json()).catch(() => ({})),
     fetch('data/posts.json').then(r => r.json()).catch(() => [])
-  ]).then(async ([site, list]) => {
+  ]).then(async ([siteJson, list]) => {
+    site = siteJson;
     if (site.title) { $('siteTitle').textContent = site.title; document.title = site.title; }
     posts = list;
     renderCats();
     if (st.q) await loadTexts();
     render();
+    if (sessionStorage.getItem('njy-editing') && localStorage.getItem('njy-token')) startEditing();
+  });
+
+  // ---- 編集モード ----
+  async function gh() {
+    if (!ghMod) { ghMod = await import('./assets/gh.js'); ghMod.setRepo(site); }
+    return ghMod;
+  }
+  function setEditing(on) {
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    $('editToggle').textContent = on ? '編集を終える' : '編集';
+    $('newLink').hidden = !on;
+    $('keyForm').hidden = true;
+    on ? sessionStorage.setItem('njy-editing', '1') : sessionStorage.removeItem('njy-editing');
+    render();
+  }
+  async function startEditing() { await gh(); setEditing(true); }
+  $('editToggle').addEventListener('click', () => {
+    if (editing) return setEditing(false);
+    if (localStorage.getItem('njy-token')) return startEditing();
+    $('keyForm').hidden = !$('keyForm').hidden;
+    if (!$('keyForm').hidden) $('keyInput').focus();
+  });
+  $('keyForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    $('keyMsg').textContent = '鍵を確かめています…';
+    try {
+      const m = await gh();
+      await m.checkToken($('keyInput').value.trim());
+      $('keyInput').value = ''; $('keyMsg').textContent = '';
+      setEditing(true);
+    } catch (err) { $('keyMsg').textContent = err.status === 401 ? '鍵が正しくありません。' : '鍵でリポジトリを開けませんでした。'; }
+  });
+  $('posts').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-del]'); if (!b) return;
+    const id = b.dataset.del, p = posts.find(x => x.id === id);
+    if (!confirm(`「${p?.title || id}」を削除しますか？（元に戻せません）`)) return;
+    b.disabled = true; b.textContent = '削除中…';
+    try {
+      const m = await gh();
+      await m.deletePost(id);
+      posts = posts.filter(x => x.id !== id);
+      renderCats(); render();
+    } catch (err) {
+      const m = await gh();
+      alert(m.errText(err));
+      if (err.status === 401) { m.clearToken(); setEditing(false); }
+      b.disabled = false; b.textContent = '削除';
+    }
   });
 })();
 </script>

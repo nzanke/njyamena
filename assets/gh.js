@@ -1,0 +1,68 @@
+// 一覧ページの編集モード用（GitHub への保存・削除）。編集モードに入ったときだけ読み込む。
+const API = 'https://api.github.com';
+const KEY = 'njy-token';
+let O = 'nzanke', R = 'njyamena', B = 'main';
+
+export function setRepo(site) { O = site.owner || O; R = site.repo || R; B = site.branch || B; }
+export const getToken = () => localStorage.getItem(KEY) || '';
+export const clearToken = () => localStorage.removeItem(KEY);
+
+async function gh(path, opt = {}, token = getToken()) {
+  const r = await fetch(API + path, {
+    ...opt, cache: 'no-store',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' }
+  });
+  if (!r.ok) { const e = new Error(r.status + ' ' + (await r.text()).slice(0, 200)); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+export async function checkToken(token) {
+  await gh(`/repos/${O}/${R}`, {}, token);
+  localStorage.setItem(KEY, token);
+}
+async function readText(path) {
+  const r = await fetch(`${API}/repos/${O}/${R}/contents/${path}?ref=${B}&t=${Date.now()}`, {
+    headers: { Authorization: 'Bearer ' + getToken(), Accept: 'application/vnd.github.raw' }, cache: 'no-store'
+  });
+  if (r.status === 404) return null;
+  if (!r.ok) { const e = new Error(String(r.status)); e.status = r.status; throw e; }
+  return r.text();
+}
+async function commit(files, message) {
+  const ref = await gh(`/repos/${O}/${R}/git/ref/heads/${B}`);
+  const head = ref.object.sha;
+  const c = await gh(`/repos/${O}/${R}/git/commits/${head}`);
+  const tree = files.map(f => f.delete
+    ? { path: f.path, mode: '100644', type: 'blob', sha: null }
+    : { path: f.path, mode: '100644', type: 'blob', content: f.content });
+  const t = await gh(`/repos/${O}/${R}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: c.tree.sha, tree }) });
+  const nc = await gh(`/repos/${O}/${R}/git/commits`, { method: 'POST', body: JSON.stringify({ message, tree: t.sha, parents: [head] }) });
+  await gh(`/repos/${O}/${R}/git/refs/heads/${B}`, { method: 'PATCH', body: JSON.stringify({ sha: nc.sha }) });
+}
+
+// 記事を削除する（記事ページ・その記事の画像・一覧と検索のデータ・note移設の対応表から外す）
+export async function deletePost(id) {
+  const html = await readText(`posts/${id}.html`);
+  const imgs = html ? [...new Set([...html.matchAll(/src="\.\.\/(images\/[^"]+)"/g)].map(m => m[1]))] : [];
+  const list = JSON.parse(await readText('data/posts.json') || '[]');
+  const title = list.find(p => p.id === id)?.title || id;
+  const search = JSON.parse(await readText('data/search.json') || '[]');
+  const files = [
+    { path: 'data/posts.json', content: JSON.stringify(list.filter(p => p.id !== id), null, 1) + '\n' },
+    { path: 'data/search.json', content: JSON.stringify(search.filter(s => s.id !== id)) + '\n' },
+    ...imgs.map(path => ({ path, delete: true }))
+  ];
+  if (html != null) files.push({ path: `posts/${id}.html`, delete: true });
+  const mapText = await readText('data/note-map.json');
+  if (mapText) {
+    const map = JSON.parse(mapText);
+    const keys = Object.keys(map).filter(k => map[k] === id);
+    if (keys.length) { keys.forEach(k => delete map[k]); files.push({ path: 'data/note-map.json', content: JSON.stringify(map, null, 1) + '\n' }); }
+  }
+  await commit(files, '記事を削除：' + title);
+}
+
+export function errText(e) {
+  if (e.status === 401) return '鍵が正しくないか、期限切れです。';
+  if (e.status === 403 || e.status === 404) return '鍵にこのリポジトリへの書き込み権限がありません。';
+  return 'うまくいきませんでした：' + e.message;
+}

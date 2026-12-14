@@ -93,6 +93,21 @@ footer.site a:hover { color: var(--text); }
 .body > blockquote { margin: 2.2em 0; }
 .body figure.quote figcaption { margin-top: .8em; padding-left: 1.3em; }
 
+/* 一覧の編集モード */
+.edit-foot { margin-top: 5rem; gap: 2em; }
+.edit-foot button { font: inherit; background: none; border: 0; padding: 0; color: var(--sub); cursor: pointer; }
+.edit-foot button:hover { color: var(--text); }
+.key-form { font-size: .85rem; color: var(--sub); margin: -2rem 0 4rem; line-height: 1.8; }
+.key-form div { display: flex; gap: .6rem; margin-top: .6rem; }
+.key-form input { flex: 1; min-width: 0; font: inherit; color: var(--text); border: 1px solid #d4d4d2; border-radius: 3px; padding: .45em .6em; }
+.key-form button { font: inherit; border: 1px solid var(--text); background: var(--text); color: #fff; border-radius: 3px; padding: .45em 1em; cursor: pointer; }
+.editing .posts li { display: flex; align-items: baseline; gap: 1em; }
+.editing .posts li > a { flex: 1; min-width: 0; }
+.ops { display: flex; gap: 1em; flex: none; font-size: .8rem; }
+.ops a, .ops button { font: inherit; background: none; border: 0; padding: 0; color: var(--sub); cursor: pointer; text-decoration: none; }
+.ops a:hover { color: var(--text); }
+.ops button { color: #b3261e; }
+
 @media (max-width: 600px) {
   .wrap { padding: 0 1.25rem; }
   header.site { padding: 2.2rem 0 2.2rem; }

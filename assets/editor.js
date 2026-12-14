@@ -628,12 +628,8 @@ $('btnDelete').addEventListener('click', async () => {
   if (!cur?.id || !confirm('この記事を削除しますか？（元に戻せません）')) return;
   msg('editMsg', '削除しています…');
   try {
-    const list = (await readJSON('data/posts.json', [])).filter(p => p.id !== cur.id);
-    const search = (await readJSON('data/search.json', [])).filter(s => s.id !== cur.id);
-    const files = [{ path: `posts/${cur.id}.html`, delete: true }, ...[...cur.oldImages].map(path => ({ path, delete: true })),
-      { path: 'data/posts.json', content: JSON.stringify(list, null, 1) + '\n' },
-      { path: 'data/search.json', content: JSON.stringify(search) + '\n' }];
-    await commit(files, '記事を削除：' + $('fTitle').value);
+    const m = await import('./gh.js'); m.setRepo(site);
+    await m.deletePost(cur.id);
     localStorage.removeItem(DRAFT);
     dirty = false;
     location.hash = '#list';
