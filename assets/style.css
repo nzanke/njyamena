@@ -64,7 +64,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tabs:empty { height: 16px; margin: 0; }
 
 .wrap { padding-top: 24px; padding-bottom: 32px; }
-.foot { display: flex; gap: 24px; flex-wrap: wrap; padding-top: 16px; padding-bottom: 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.foot { display: flex; gap: 8px 24px; flex-wrap: wrap; padding-top: 16px; padding-bottom: 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 .foot a { color: var(--muted); text-decoration: none; }
 .foot a:hover { color: var(--fg); }
 
@@ -187,12 +187,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ── このサイトについて（？） ── */
 .about-pop { position: relative; display: flex; }
 .top-help {
-  -webkit-appearance: none; appearance: none; display: inline-grid; place-items: center; flex: none;
-  width: 32px; height: 32px; margin: 0 4px; padding: 0; border: 1.5px solid rgba(255,255,255,.35); border-radius: 50%;
-  background: transparent; color: rgba(255,255,255,.8); font: 700 15px/1 "Outfit", var(--ui); cursor: pointer;
-  transition: border-color .15s, color .15s, background-color .15s; -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; gap: 6px; flex: none;
+  height: 36px; padding: 0 14px 0 10px; border: 0; border-radius: 18px;
+  background: rgba(255,255,255,.08); color: rgba(255,255,255,.8); font-size: 13px; line-height: 1; white-space: nowrap;
+  cursor: pointer; transition: background-color .15s, color .15s; -webkit-tap-highlight-color: transparent;
 }
-.about-pop.open .top-help { border-color: var(--accent); color: var(--accent); }
+.top-help svg { flex: none; }
+.about-pop.open .top-help { background: rgba(255,255,255,.16); color: #fff; }
 .about-card {
   position: absolute; top: calc(100% + 10px); right: 0; z-index: 30; width: 300px; max-width: calc(100vw - 32px);
   padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r);
@@ -204,15 +205,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .about-card p:last-child { margin-bottom: 0; }
 .about-pop.open .about-card { opacity: 1; visibility: visible; transform: none; }
 @media (hover: hover) {
-  .top-help:hover { border-color: var(--accent); color: var(--accent); }
+  .top-help:hover { background: rgba(255,255,255,.16); color: #fff; }
   .about-pop:hover .about-card { opacity: 1; visibility: visible; transform: none; }
 }
 
 /* ── オレンジの差し色 ── */
 .top-q:focus { border-color: var(--accent); }
 .top-edit.on { color: #fff; background: var(--accent); }
-.tabs .on, .tabs [aria-current="true"], .tabs .on:hover, .tabs [aria-current="true"]:hover { color: var(--accent); }
-.count b { color: var(--accent); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 .posts li > a:hover { background: var(--accent-soft); }
 .posts li > a:hover .t { color: var(--accent); }

@@ -1,6 +1,6 @@
 // 記事ページ（posts/<id>.html）の雛形。エディターとサイト生成の両方で使う。
 
-export const ASSET_V = '20261214150759';
+export const ASSET_V = '20261214151101';
 
 export const UD_TEXT = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 
@@ -70,7 +70,7 @@ ${titleFontLink(site.title)}
 <div class="top-row">
 <a class="brand" href="../">${esc(site.title)}</a>
 <form class="top-search" action="../" role="search"><input class="top-q" name="q" type="search" placeholder="記事を検索" aria-label="記事を検索" autocomplete="off"></form>
-<div class="top-tools"><div class="about-pop"><button type="button" class="top-help" aria-label="このサイトについて" aria-expanded="false">?</button><div class="about-card" role="tooltip"><b>このサイトについて</b><div class="about-text"></div></div></div><a class="top-edit" href="../editor.html#edit/${encodeURIComponent(p.id)}" aria-label="編集" title="編集">${PEN}</a></div>
+<div class="top-tools"><div class="about-pop"><button type="button" class="top-help" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.9 7.6a2.2 2.2 0 0 1 4.2.8c0 1.5-2.1 1.9-2.1 3.1"/><circle cx="10" cy="14.4" r=".5" fill="currentColor" stroke="none"/></svg><span>サイトについて</span></button><div class="about-card" role="tooltip"><b>このサイトについて</b><div class="about-text"></div></div></div><a class="top-edit" href="../editor.html#edit/${encodeURIComponent(p.id)}" aria-label="編集" title="編集">${PEN}</a></div>
 </div>
 <nav class="tabs" id="tabs"><a href="../">すべて</a><a href="../?cat=${cat}" class="on">${esc(p.category)}</a></nav>
 </div></header>
@@ -83,7 +83,7 @@ ${p.body}
 </div>
 </main>
 </div>
-<footer class="foot"><a href="../?cat=${cat}">${esc(p.category)}の記事</a><a href="../">記事一覧</a></footer>
+<footer class="foot"><a href="../?cat=${cat}">→${esc(p.category)}カテゴリの記事一覧</a><a href="../">→すべての記事一覧</a></footer>
 <script>
 fetch('../data/posts.json').then(r => r.json()).then(list => {
   const cur = ${JSON.stringify(p.category)}, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

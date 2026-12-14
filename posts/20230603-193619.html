@@ -18,14 +18,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&display=swap&text=0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap&text=%E3%83%B3%E3%82%B8%E3%83%A3%E3%83%A1%E3%83%8A%E5%82%99%E5%BF%98%E9%8C%B2">
-<link rel="stylesheet" href="../assets/style.css?v=20261214150759">
+<link rel="stylesheet" href="../assets/style.css?v=20261214151101">
 </head>
 <body>
 <header class="top"><div class="top-in">
 <div class="top-row">
 <a class="brand" href="../">ンジャメナ備忘録</a>
 <form class="top-search" action="../" role="search"><input class="top-q" name="q" type="search" placeholder="記事を検索" aria-label="記事を検索" autocomplete="off"></form>
-<div class="top-tools"><div class="about-pop"><button type="button" class="top-help" aria-label="このサイトについて" aria-expanded="false">?</button><div class="about-card" role="tooltip"><b>このサイトについて</b><div class="about-text"></div></div></div><a class="top-edit" href="../editor.html#edit/20230603-193619" aria-label="編集" title="編集"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M3 13l1-3.2L11.2 2.6l2.2 2.2L6.2 12z"/></svg></a></div>
+<div class="top-tools"><div class="about-pop"><button type="button" class="top-help" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.9 7.6a2.2 2.2 0 0 1 4.2.8c0 1.5-2.1 1.9-2.1 3.1"/><circle cx="10" cy="14.4" r=".5" fill="currentColor" stroke="none"/></svg><span>サイトについて</span></button><div class="about-card" role="tooltip"><b>このサイトについて</b><div class="about-text"></div></div></div><a class="top-edit" href="../editor.html#edit/20230603-193619" aria-label="編集" title="編集"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M3 13l1-3.2L11.2 2.6l2.2 2.2L6.2 12z"/></svg></a></div>
 </div>
 <nav class="tabs" id="tabs"><a href="../">すべて</a><a href="../?cat=%E6%BC%AB%E7%94%BB" class="on">漫画</a></nav>
 </div></header>
@@ -66,7 +66,7 @@
 </div>
 </main>
 </div>
-<footer class="foot"><a href="../?cat=%E6%BC%AB%E7%94%BB">漫画の記事</a><a href="../">記事一覧</a></footer>
+<footer class="foot"><a href="../?cat=%E6%BC%AB%E7%94%BB">→漫画カテゴリの記事一覧</a><a href="../">→すべての記事一覧</a></footer>
 <script>
 fetch('../data/posts.json').then(r => r.json()).then(list => {
   const cur = "漫画", esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -74,7 +74,7 @@ fetch('../data/posts.json').then(r => r.json()).then(list => {
   document.getElementById('tabs').innerHTML = '<a href="../">すべて</a>' + cats.map(c => `<a href="../?cat=${encodeURIComponent(c)}"${c === cur ? ' class="on"' : ''}>${esc(c)}</a>`).join('');
 }).catch(() => {});
 </script>
-<script src="../assets/common.js?v=20261214150759" defer></script>
+<script src="../assets/common.js?v=20261214151101" defer></script>
 <script data-goatcounter="https://nzanke.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
