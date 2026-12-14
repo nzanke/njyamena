@@ -1,6 +1,6 @@
 // 記事ページ（posts/<id>.html）の雛形。エディターとサイト生成の両方で使う。
 
-export const ASSET_V = '20261214145914';
+export const ASSET_V = '20261214150317';
 
 export const UD_TEXT = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 
@@ -11,6 +11,7 @@ export function titleFontLink(title) {
 export function fontLinks() {
   return `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&display=swap&text=${UD_TEXT}">`;
 }

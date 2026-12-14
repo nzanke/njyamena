@@ -7,7 +7,8 @@
   --top: #0d0d0d; --danger: #c92a2a;
   --r: 8px;
   --font: "BIZ UDGothic", "BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
-  --disp: "Dela Gothic One", var(--font);
+  --ui: "Outfit", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --disp: "Dela Gothic One", var(--ui);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -19,8 +20,8 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
-  font-family: var(--font); font-size: 15px; line-height: 1.7; letter-spacing: .02em;
-  line-break: strict; overflow-wrap: anywhere;
+  font-family: var(--ui); font-weight: 500; font-size: 15px; line-height: 1.7; letter-spacing: .03em;
+  line-break: strict; overflow-wrap: anywhere; font-feature-settings: "palt";
 }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -106,13 +107,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ── 一覧 ── */
 .tools { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 16px; }
 .count { margin: 0; font-size: 12px; color: var(--muted); }
-.count b { font-size: 16px; color: var(--fg); margin-right: 2px; }
+.count b { font-size: 22px; font-weight: 700; line-height: 1; color: var(--fg); margin-right: 2px; }
 .posts { list-style: none; margin: 0; padding: 0; overflow: hidden; }
 .posts li + li { border-top: 1px solid var(--line-soft); }
 .posts li > a { display: flex; gap: 24px; align-items: baseline; padding: 16px 24px; text-decoration: none; transition: background-color .12s; }
 .posts li > a:hover { background: var(--hover); }
-.posts time { flex: none; width: 6em; font-size: 13px; color: var(--muted); letter-spacing: .04em; }
-.posts .t { line-height: 1.6; font-weight: 700; }
+.posts time { flex: none; width: 6.4em; font-size: 14px; color: var(--muted); letter-spacing: .04em; }
+.posts .t { line-height: 1.6; font-size: 16px; font-weight: 700; letter-spacing: 0; }
 .empty { color: var(--muted); padding: 32px 24px; text-align: center; font-size: 14px; }
 .key-form { padding: 16px 24px; margin: 0 0 16px; font-size: 13px; color: var(--sub); }
 .key-form[hidden] { display: none; }
@@ -136,15 +137,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ── 記事 ── */
 .article { padding: 48px 56px 64px; }
 .article > .meta, .article > h1, .article > .body { max-width: 612px; margin-left: auto; margin-right: auto; }
-.article .meta { display: flex; gap: 16px; margin: 0 0 12px; font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+.article .meta { display: flex; gap: 16px; margin: 0 0 12px; font-size: 14px; color: var(--muted); letter-spacing: .04em; }
 .article .meta a { text-decoration: none; }
 .article .meta a:hover { color: var(--fg); }
-.article h1 { font-size: 26px; line-height: 1.5; letter-spacing: .03em; font-weight: 700; margin: 0 0 40px; font-feature-settings: "palt"; }
-.body { font-size: 17px; line-height: 2; letter-spacing: .035em; }
+.article h1 { font-size: 28px; letter-spacing: 0; line-height: 1.5; letter-spacing: .03em; font-weight: 700; margin: 0 0 40px; font-feature-settings: "palt"; }
+.body { font-family: var(--font); font-weight: 400; font-feature-settings: normal; font-size: 17px; line-height: 2; letter-spacing: .035em; }
 .body > :first-child { margin-top: 0; }
 .body p { margin: 0 0 1.5em; }
-.body h2 { font-size: 20px; line-height: 1.6; margin: 3em 0 1em; font-feature-settings: "palt"; }
-.body h3 { font-size: 17px; line-height: 1.7; margin: 2.4em 0 1em; }
+.body h2 { font-family: var(--ui); font-size: 21px; line-height: 1.6; margin: 3em 0 1em; font-feature-settings: "palt"; }
+.body h3 { font-family: var(--ui); font-size: 18px; line-height: 1.7; margin: 2.4em 0 1em; }
 .body strong, .body b { font-weight: 700; }
 .body a { text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1px; text-decoration-color: var(--muted); }
 .body a:hover { text-decoration-color: var(--fg); }
@@ -153,7 +154,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .body hr { border: 0; height: 1px; width: 80px; background: var(--line); margin: 3.5em auto; }
 .body figure { margin: 2.4em 0; }
 .body figure.img img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 4px; }
-.body figcaption { font-size: 13px; line-height: 1.7; color: var(--muted); letter-spacing: .03em; }
+.body figcaption { font-family: var(--ui); font-size: 13px; line-height: 1.7; color: var(--muted); letter-spacing: .03em; }
 .body figure.img figcaption { margin-top: 12px; text-align: center; }
 .body blockquote { margin: 0; padding: 16px 20px; border-radius: var(--r); background: var(--bg); color: var(--sub); font-size: .94em; }
 .body blockquote p:last-child { margin-bottom: 0; }

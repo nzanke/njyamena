@@ -1,4 +1,4 @@
-import { renderPost, plainText, esc, fmtDate } from './template.js?v=20261214145914';
+import { renderPost, plainText, esc, fmtDate } from './template.js?v=20261214150317';
 
 const $ = id => document.getElementById(id);
 const API = 'https://api.github.com';
@@ -628,7 +628,7 @@ $('btnDelete').addEventListener('click', async () => {
   if (!cur?.id || !confirm('この記事を削除しますか？（元に戻せません）')) return;
   msg('editMsg', '削除しています…');
   try {
-    const m = await import('./gh.js?v=20261214145914'); m.setRepo(site);
+    const m = await import('./gh.js?v=20261214150317'); m.setRepo(site);
     await m.deletePost(cur.id);
     localStorage.removeItem(DRAFT);
     dirty = false;
