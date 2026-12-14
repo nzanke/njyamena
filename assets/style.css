@@ -20,6 +20,7 @@ body {
 }
 a { color: inherit; }
 .wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.5rem; }
+.wrap.wide { max-width: 52rem; }
 
 /* サイト名 */
 header.site { padding: 3.5rem 0 3rem; }
