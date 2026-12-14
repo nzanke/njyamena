@@ -39,27 +39,30 @@ async function commit(files, message) {
   await gh(`/repos/${O}/${R}/git/refs/heads/${B}`, { method: 'PATCH', body: JSON.stringify({ sha: nc.sha }) });
 }
 
-// 記事を削除する（記事ページ・その記事の画像・一覧と検索のデータ・note移設の対応表から外す）
-export async function deletePost(id) {
-  const html = await readText(`posts/${id}.html`);
-  const imgs = html ? [...new Set([...html.matchAll(/src="\.\.\/(images\/[^"]+)"/g)].map(m => m[1]))] : [];
+// 記事をまとめて削除する（記事ページ・画像・一覧と検索のデータ・note移設の対応表）を1回の保存で
+export async function deletePosts(ids) {
   const list = JSON.parse(await readText('data/posts.json') || '[]');
-  const title = list.find(p => p.id === id)?.title || id;
   const search = JSON.parse(await readText('data/search.json') || '[]');
   const files = [
-    { path: 'data/posts.json', content: JSON.stringify(list.filter(p => p.id !== id), null, 1) + '\n' },
-    { path: 'data/search.json', content: JSON.stringify(search.filter(s => s.id !== id)) + '\n' },
-    ...imgs.map(path => ({ path, delete: true }))
+    { path: 'data/posts.json', content: JSON.stringify(list.filter(p => !ids.includes(p.id)), null, 1) + '\n' },
+    { path: 'data/search.json', content: JSON.stringify(search.filter(s => !ids.includes(s.id))) + '\n' }
   ];
-  if (html != null) files.push({ path: `posts/${id}.html`, delete: true });
+  for (const id of ids) {
+    const html = await readText(`posts/${id}.html`);
+    if (html == null) continue;
+    files.push({ path: `posts/${id}.html`, delete: true });
+    for (const path of new Set([...html.matchAll(/src="\.\.\/(images\/[^"]+)"/g)].map(m => m[1]))) files.push({ path, delete: true });
+  }
   const mapText = await readText('data/note-map.json');
   if (mapText) {
     const map = JSON.parse(mapText);
-    const keys = Object.keys(map).filter(k => map[k] === id);
+    const keys = Object.keys(map).filter(k => ids.includes(map[k]));
     if (keys.length) { keys.forEach(k => delete map[k]); files.push({ path: 'data/note-map.json', content: JSON.stringify(map, null, 1) + '\n' }); }
   }
-  await commit(files, '記事を削除：' + title);
+  const names = ids.map(id => list.find(p => p.id === id)?.title || id);
+  await commit(files, '記事を削除：' + names.join('／'));
 }
+export const deletePost = id => deletePosts([id]);
 
 export function errText(e) {
   if (e.status === 401) return '鍵が正しくないか、期限切れです。';

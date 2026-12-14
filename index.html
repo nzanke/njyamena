@@ -12,12 +12,16 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<header class="top"><div class="top-in">
+<a class="brand" href="./" id="siteTitle">ンジャメナ備忘録</a>
+<form class="top-search" action="./" role="search"><input class="top-q" id="q" name="q" type="search" placeholder="記事を検索" aria-label="記事を検索" autocomplete="off"></form>
+<nav class="top-nav"><a href="about.html">このサイトについて</a><button type="button" class="top-edit" id="editToggle" aria-label="編集" title="編集"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M3 13l1-3.2L11.2 2.6l2.2 2.2L6.2 12z"/></svg></button></nav>
+</div></header>
 <div class="wrap wide">
-<header class="site"><a href="./" id="siteTitle">ンジャメナ備忘録</a></header>
+<form id="keyForm" class="key-form" hidden>KEYFORM</form>
 <main>
-<ul class="cats" id="cats"></ul>
 <div class="tools">
-  <input class="search" id="q" type="search" placeholder="記事を検索" aria-label="記事を検索">
+  <ul class="cats" id="cats"></ul>
   <div class="sort" id="sort">
     <button type="button" data-sort="new" aria-pressed="true">新しい順</button>
     <button type="button" data-sort="old" aria-pressed="false">古い順</button>
@@ -26,15 +30,16 @@
 <p class="count" id="count"></p>
 <ul class="posts" id="posts"></ul>
 </main>
-<footer class="site edit-foot">
-  <button type="button" id="editToggle" aria-label="編集" title="編集"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M3 13l1-3.2L11.2 2.6l2.2 2.2L6.2 12z"/></svg></button>
-  <a href="editor.html#new" id="newLink" hidden>新しい記事を書く</a>
-</footer>
-<form id="keyForm" class="key-form" hidden>
-  <p>編集するには鍵（GitHub のトークン）を入れてください。鍵はこのブラウザにだけ保存されます。<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">鍵を作る画面</a></p>
-  <div><input id="keyInput" type="password" autocomplete="off" placeholder="github_pat_..." required><button type="submit">鍵を入れる</button></div>
-  <p class="key-msg" id="keyMsg"></p>
-</form>
+<div class="edit-bar" id="editBar" hidden>
+  <div class="edit-bar-in">
+    <label class="ui-check all"><input type="checkbox" id="checkAll"><span id="selCount">すべて選択</span></label>
+    <div class="edit-bar-actions">
+      <a href="editor.html#new" class="ui-btn">新しい記事</a>
+      <button type="button" class="ui-btn danger" id="btnDel" disabled>削除</button>
+      <button type="button" class="ui-btn ghost" id="btnDone">終了</button>
+    </div>
+  </div>
+</div>
 </div>
 <script>
 (() => {
@@ -42,6 +47,9 @@
   const params = new URLSearchParams(location.search);
   const st = { cat: params.get('cat') || '', sort: params.get('sort') === 'old' ? 'old' : 'new', q: params.get('q') || '' };
   let posts = [], texts = null, textsLoading = null, editing = false, site = {}, ghMod = null;
+  const selected = new Set();
+  const PEN = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M3 13l1-3.2L11.2 2.6l2.2 2.2L6.2 12z"/></svg>';
+  let visible = [];
   const norm = s => (s || '').normalize('NFKC').toLowerCase();
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -75,9 +83,13 @@
       return terms.every(t => hay.includes(t));
     });
     list.sort((a, b) => (a.date + a.id).localeCompare(b.date + b.id) * (st.sort === 'old' ? 1 : -1));
+    visible = list.map(p => p.id);
+    updateBar();
     $('count').textContent = (st.cat ? st.cat + '　' : '') + list.length + '件';
     $('posts').innerHTML = list.length
-      ? list.map(p => `<li><a href="posts/${p.id}.html"><time datetime="${p.date}">${p.date.replaceAll('-', '.')}</time><span class="t">${esc(p.title)}</span></a>${editing ? `<span class="ops"><a href="editor.html#edit/${encodeURIComponent(p.id)}">編集</a><button type="button" data-del="${esc(p.id)}">削除</button></span>` : ''}</li>`).join('')
+      ? list.map(p => editing
+        ? `<li class="row-edit${selected.has(p.id) ? ' sel' : ''}"><label class="ui-check"><input type="checkbox" data-id="${esc(p.id)}"${selected.has(p.id) ? ' checked' : ''}><time datetime="${p.date}">${p.date.replaceAll('-', '.')}</time><span class="t">${esc(p.title)}</span></label><a class="ui-icon" href="editor.html#edit/${encodeURIComponent(p.id)}" title="エディターで開く" aria-label="エディターで開く">${PEN}</a></li>`
+        : `<li><a href="posts/${p.id}.html"><time datetime="${p.date}">${p.date.replaceAll('-', '.')}</time><span class="t">${esc(p.title)}</span></a></li>`).join('')
       : '<li class="empty">記事が見つかりません</li>';
     document.querySelectorAll('#sort button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sort === st.sort));
     document.querySelectorAll('#cats a').forEach(a => a.setAttribute('aria-current', a.dataset.cat === st.cat));
@@ -91,6 +103,7 @@
     const b = e.target.closest('button'); if (!b) return;
     st.sort = b.dataset.sort; syncUrl(); render();
   });
+  $('q').closest('form').addEventListener('submit', e => e.preventDefault());
   $('q').value = st.q;
   $('q').addEventListener('focus', loadTexts, { once: true });
   $('q').addEventListener('input', async () => {
@@ -117,12 +130,21 @@
     if (!ghMod) { ghMod = await import('./assets/gh.js'); ghMod.setRepo(site); }
     return ghMod;
   }
+  function updateBar() {
+    if (!editing) return;
+    const n = [...selected].filter(id => visible.includes(id)).length;
+    $('selCount').textContent = n ? `${n}件選択` : 'すべて選択';
+    $('checkAll').checked = n > 0 && n === visible.length;
+    $('checkAll').indeterminate = n > 0 && n < visible.length;
+    $('btnDel').disabled = !n;
+    $('btnDel').textContent = n ? `${n}件を削除` : '削除';
+  }
   function setEditing(on) {
     editing = on;
+    selected.clear();
     document.body.classList.toggle('editing', on);
-    const t = $('editToggle'); if (!t.dataset.icon) t.dataset.icon = t.innerHTML;
-    t.innerHTML = on ? '編集を終える' : t.dataset.icon; t.setAttribute('aria-label', on ? '編集を終える' : '編集');
-    $('newLink').hidden = !on;
+    $('editToggle').classList.toggle('on', on);
+    $('editBar').hidden = !on;
     $('keyForm').hidden = true;
     on ? sessionStorage.setItem('njy-editing', '1') : sessionStorage.removeItem('njy-editing');
     render();
@@ -134,6 +156,7 @@
     $('keyForm').hidden = !$('keyForm').hidden;
     if (!$('keyForm').hidden) $('keyInput').focus();
   });
+  $('btnDone').addEventListener('click', () => setEditing(false));
   $('keyForm').addEventListener('submit', async e => {
     e.preventDefault();
     $('keyMsg').textContent = '鍵を確かめています…';
@@ -144,21 +167,33 @@
       setEditing(true);
     } catch (err) { $('keyMsg').textContent = err.status === 401 ? '鍵が正しくありません。' : '鍵でリポジトリを開けませんでした。'; }
   });
-  $('posts').addEventListener('click', async e => {
-    const b = e.target.closest('button[data-del]'); if (!b) return;
-    const id = b.dataset.del, p = posts.find(x => x.id === id);
-    if (!confirm(`「${p?.title || id}」を削除しますか？（元に戻せません）`)) return;
-    b.disabled = true; b.textContent = '削除中…';
+  $('posts').addEventListener('change', e => {
+    const c = e.target.closest('input[data-id]'); if (!c) return;
+    c.checked ? selected.add(c.dataset.id) : selected.delete(c.dataset.id);
+    c.closest('li').classList.toggle('sel', c.checked);
+    updateBar();
+  });
+  $('checkAll').addEventListener('change', () => {
+    const on = $('checkAll').checked;
+    visible.forEach(id => on ? selected.add(id) : selected.delete(id));
+    render();
+  });
+  $('btnDel').addEventListener('click', async () => {
+    const ids = [...selected].filter(id => visible.includes(id));
+    if (!ids.length) return;
+    const titles = ids.map(id => '・' + (posts.find(p => p.id === id)?.title || id)).join('\n');
+    if (!confirm(`次の${ids.length}件を削除します（元に戻せません）。\n\n${titles}`)) return;
+    const b = $('btnDel'); b.disabled = true; b.textContent = '削除しています…';
     try {
       const m = await gh();
-      await m.deletePost(id);
-      posts = posts.filter(x => x.id !== id);
+      await m.deletePosts(ids);
+      posts = posts.filter(p => !ids.includes(p.id));
+      ids.forEach(id => selected.delete(id));
       renderCats(); render();
     } catch (err) {
       const m = await gh();
       alert(m.errText(err));
-      if (err.status === 401) { m.clearToken(); setEditing(false); }
-      b.disabled = false; b.textContent = '削除';
+      if (err.status === 401) { m.clearToken(); setEditing(false); } else updateBar();
     }
   });
 })();

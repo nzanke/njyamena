@@ -34,6 +34,8 @@ export function firstImage(html) {
   return m ? m[1] : '';
 }
 
+export const PEN = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M3 13l1-3.2L11.2 2.6l2.2 2.2L6.2 12z"/></svg>';
+
 export const GOATCOUNTER = '<script data-goatcounter="https://nzanke.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>';
 
 export function renderPost(p, site) {
@@ -61,8 +63,12 @@ ${titleFontLink(site.title)}
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+<header class="top"><div class="top-in">
+<a class="brand" href="../">${esc(site.title)}</a>
+<form class="top-search" action="../" role="search"><input class="top-q" name="q" type="search" placeholder="記事を検索" aria-label="記事を検索" autocomplete="off"></form>
+<nav class="top-nav"><a href="../about.html">このサイトについて</a><a class="top-edit" href="../editor.html#edit/${encodeURIComponent(p.id)}" aria-label="編集" title="編集">${PEN}</a></nav>
+</div></header>
 <div class="wrap">
-<header class="site"><a href="../">${esc(site.title)}</a></header>
 <main class="article">
 <p class="meta"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time><a href="../?cat=${cat}">${esc(p.category)}</a></p>
 <h1>${esc(p.title)}</h1>
