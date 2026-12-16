@@ -1,4 +1,4 @@
-import { renderPost, plainText, esc, fmtDate } from './template.js?v=20261214182521';
+import { renderPost, plainText, esc, fmtDate } from './template.js?v=20261216201210';
 
 const $ = id => document.getElementById(id);
 const API = 'https://api.github.com';
@@ -218,7 +218,7 @@ function offerDraft() {
 body.addEventListener('input', markDirty);
 
 /* ---------- 本文の整形 ---------- */
-const ALLOWED = new Set(['P', 'H2', 'H3', 'B', 'STRONG', 'I', 'EM', 'A', 'BLOCKQUOTE', 'FIGURE', 'FIGCAPTION', 'IMG', 'UL', 'OL', 'LI', 'BR', 'HR']);
+const ALLOWED = new Set(['P', 'H2', 'H3', 'B', 'STRONG', 'I', 'EM', 'A', 'BLOCKQUOTE', 'FIGURE', 'FIGCAPTION', 'IMG', 'UL', 'OL', 'LI', 'BR', 'HR', 'RUBY', 'RT']);
 const DROP = new Set(['SCRIPT', 'STYLE', 'META', 'LINK', 'TITLE', 'NOSCRIPT', 'IFRAME', 'OBJECT', 'BUTTON', 'INPUT', 'SVG', 'TEMPLATE', 'VIDEO', 'AUDIO']);
 const BLOCKS = new Set(['P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'DIV', 'BLOCKQUOTE', 'FIGURE', 'UL', 'OL', 'HR', 'SECTION', 'ARTICLE', 'TABLE', 'PRE']);
 const hasBlock = n => [...n.children].some(c => BLOCKS.has(c.tagName));
@@ -696,7 +696,7 @@ $('btnDelete').addEventListener('click', async () => {
   if (!cur?.id || !confirm('この記事を削除しますか？（元に戻せません）')) return;
   msg('editMsg', '削除しています…');
   try {
-    const m = await import('./gh.js?v=20261214182521'); m.setRepo(site);
+    const m = await import('./gh.js?v=20261216201210'); m.setRepo(site);
     await m.deletePost(cur.id);
     localStorage.removeItem(DRAFT);
     dirty = false;

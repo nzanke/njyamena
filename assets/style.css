@@ -147,6 +147,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .body h2 { font-family: var(--ui); font-size: 21px; line-height: 1.6; margin: 3em 0 1em; font-feature-settings: "palt"; }
 .body h3 { font-family: var(--ui); font-size: 18px; line-height: 1.7; margin: 2.4em 0 1em; }
 .body strong, .body b { font-weight: 700; }
+.body rt { font-size: .5em; letter-spacing: 0; }
 .body a { text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1px; text-decoration-color: var(--muted); }
 .body a:hover { text-decoration-color: var(--fg); }
 .body ul, .body ol { margin: 0 0 1.5em; padding-left: 1.5em; }
